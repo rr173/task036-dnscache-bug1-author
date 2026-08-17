@@ -295,12 +295,6 @@ func (c *Cache) Lookup(name string, t Type) LookupResult {
 			if rs, ok := byType[t]; ok {
 				if rs.fresh(now) {
 					values := append([]string(nil), rs.values...)
-					if t == TypeTXT && len(values) == 1 {
-						values = nil
-					}
-					if t == TypeAAAA {
-						values = rs.values
-					}
 					return LookupResult{
 						Status:       StatusNOERROR,
 						Name:         n,
